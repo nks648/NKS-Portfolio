@@ -57,8 +57,9 @@ p { text-wrap: pretty; }
 
 /* Quick facts */
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 34px var(--gutter); background: var(--ink); color: #fff; }
+.facts > div { min-width: 0; }
 .facts dt { color: #b9c2d6; font-size: 15px; }
-.facts dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; line-height: 1.35; }
+.facts dd { hyphens: auto; margin: 2px 0 0; font-size: 18px; font-weight: 600; line-height: 1.35; }
 
 /* Rollout map */
 .map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 40px; margin-top: 48px; }
@@ -67,7 +68,7 @@ p { text-wrap: pretty; }
 .map .step + .step::before { content: "→"; position: absolute; left: -32px; top: 50%; font-size: 24px; line-height: 1; }
 .mod { flex: 1; display: flex; flex-direction: column; padding: 24px; border: 2px solid var(--ink); border-radius: 8px; }
 .mod.live { background: var(--ink); color: #fff; }
-.mod b { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 30px; font-stretch: 115%; line-height: 1.1; }
+.mod b { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: clamp(21px, 2.3vw, 30px); font-stretch: 115%; line-height: 1.1; }
 .mod h3 { margin: 12px 0 6px; font-size: 18px; }
 .mod p { font-size: 16px; line-height: 1.5; }
 
