@@ -30,14 +30,14 @@ if (!calm.matches && 'IntersectionObserver' in window) {
     entry.target.classList.add('in');
     seen.unobserve(entry.target);
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.tile, .band > h2, .cards li, .big, .job, .strip, .cols, .two > div').forEach(el => {
+  document.querySelectorAll('.tile, .band > h2, .steps, .phases, .big, .job, .strip, .cols, .two > div').forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight) return;
     el.classList.add('rise');
     seen.observe(el);
   });
 }
 
-// Chaos to digital. Every chip sits on its own x, y and rotation springs, which always start
+// Disconnected to integrated. Every chip sits on its own x, y and rotation springs, which always start
 // from the current position and speed, so the switch and the drag can interrupt each other.
 const stage = document.getElementById('stage');
 const toggle = document.querySelector('.switch');
@@ -91,11 +91,13 @@ function aim() {
   for (const chip of chips) {
     const [x, y, r] = chip.axes;
     if (!chaos) { x.goal = y.goal = r.goal = 0; continue; }
-    const { offsetLeft: left, offsetTop: top, offsetWidth: w, offsetHeight: h } = chip.el;
+    const { offsetWidth: w, offsetHeight: h, offsetParent: list } = chip.el;
+    const left = list.offsetLeft + chip.el.offsetLeft;
+    const top = list.offsetTop + chip.el.offsetTop;
     const [u, v, turn, row] = SPOTS[chip.i];
     const narrow = box.width < 600;
     const pad = narrow ? 10 : 26;
-    // offsets are measured from the stage, which is the positioned parent
+    // measured from the stage: the chip sits in its list, and the list in the stage
     x.goal = pad + u * (box.width - w - pad * 2) - left;
     y.goal = pad + 12 + (narrow ? row / 8 : v) * (box.height - h - pad * 2 - 24) - top;
     r.goal = narrow ? turn * .7 : turn;
@@ -176,3 +178,19 @@ if (!calm.matches) {
     el.addEventListener('pointercancel', release);
   }
 }
+
+// Method: the numbers follow the cards, and clicking one glides to its card
+const phases = document.getElementById('phases');
+const cards = [...phases.children];
+const steps = [...document.querySelectorAll('.steps a')];
+const reach = card => Math.min(card.offsetLeft - cards[0].offsetLeft, phases.scrollWidth - phases.clientWidth);
+const mark = now => steps.forEach((step, i) => i === now ? step.setAttribute('aria-current', 'step') : step.removeAttribute('aria-current'));
+
+phases.addEventListener('scroll', () => {
+  const gaps = cards.map(card => Math.abs(reach(card) - phases.scrollLeft));
+  mark(gaps.indexOf(Math.min(...gaps)));
+}, { passive: true });
+steps.forEach((step, i) => step.addEventListener('click', event => {
+  event.preventDefault();
+  phases.scrollTo({ left: reach(cards[i]), behavior: calm.matches ? 'auto' : 'smooth' });
+}));
