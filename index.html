@@ -18,9 +18,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#101a30">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23101a30'/><path d='M9 24V8l14 16V8' fill='none' stroke='white' stroke-width='4'/></svg>">
-  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#071440">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231d1d1f'/><path d='M9 24V8l14 16V8' fill='none' stroke='white' stroke-width='4'/></svg>">
+  <link rel="preload" as="image" href="img/orbit-2000.webp" imagesrcset="img/orbit-1000.webp 1000w, img/orbit-2000.webp 2000w" imagesizes="max(100vw, 160svh)">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
   <script type="application/ld+json">
@@ -53,153 +53,100 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
-    <a class="name" href="#main">Nagarjun <span>Sathyanarayana</span></a>
+    <a class="name" href="#main">Nagarjun<span> Sathyanarayana</span></a>
     <nav aria-label="Main">
-      <a href="#modules">What I do</a>
-      <a href="#approach">Approach</a>
+      <a href="#work">What I do</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
     </nav>
     <a class="lang" href="de/" hreflang="de" lang="de">Deutsch</a>
-    <a class="btn main" href="#contact">Request a call</a>
+    <a class="btn small" href="#contact">Request a call</a>
   </header>
 
   <main id="main">
     <section class="hero">
-      <img class="face" src="img/portrait-775.webp" width="775" height="564" alt="Portrait of Nagarjun Sathyanarayana" fetchpriority="high">
-      <div>
-        <h1>I run digital transformation that gets rockets built</h1>
-        <p>I’m Nagarjun Sathyanarayana, a PMP®-certified project manager at Isar Aerospace in Munich. I take processes from chaos to digital, after six years of buying and moving the parts myself.</p>
-        <div class="acts">
-          <a class="btn main" href="#contact">Request a call</a>
-          <a class="btn" href="NKS_Resume.pdf" download="Nagarjun_Sathyanarayana_Resume.pdf">Download resume</a>
+      <div class="scene">
+        <div class="sky" aria-hidden="true">
+          <img src="img/night-2000.webp" srcset="img/night-1000.webp 1000w, img/night-2000.webp 2000w" sizes="max(100vw, 160svh)" width="2000" height="1250" alt="">
+          <img class="lift" src="img/orbit-2000.webp" srcset="img/orbit-1000.webp 1000w, img/orbit-2000.webp 2000w" sizes="max(100vw, 160svh)" width="2000" height="1250" alt="" fetchpriority="high">
+        </div>
+        <div class="pitch">
+          <h1>I run digital transformation that gets rockets built</h1>
+          <p>Nagarjun Sathyanarayana. Project manager at Isar Aerospace in Munich.</p>
+          <div class="acts">
+            <a class="btn" href="#contact">Request a call</a>
+            <a class="btn glass" href="NKS_Resume.pdf" download="Nagarjun_Sathyanarayana_Resume.pdf">Download resume</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <dl class="facts">
-      <div><dt>Open to</dt><dd>Digital transformation, project management and procurement roles</dd></div>
-      <div><dt>Based in</dt><dd>Munich area, Germany</dd></div>
-      <div><dt>Certified</dt><dd>PMP® and CAPM®</dd></div>
-      <div><dt>Languages</dt><dd>English native, German B1</dd></div>
-    </dl>
+    <section class="band about">
+      <div class="tile face"><img src="img/portrait-775.webp" width="775" height="564" alt="Portrait of Nagarjun Sathyanarayana"></div>
+      <div class="tile say"><p>I take processes from chaos to digital, after six years of buying and moving the parts myself.</p></div>
+      <dl class="tile facts">
+        <div><dt>Open to</dt><dd>Digital transformation, project management and procurement roles</dd></div>
+        <div><dt>Based in</dt><dd>Munich area</dd></div>
+        <div><dt>Certified</dt><dd>PMP® and CAPM®</dd></div>
+        <div><dt>Languages</dt><dd>English native, German B1</dd></div>
+      </dl>
+    </section>
 
-    <section class="band" id="modules">
+    <section class="band" id="work">
       <h2>From chaos to digital</h2>
-      <p class="lead">I digitise how a manufacturer buys, stores and builds, and connect the systems in between, where projects usually get stuck.</p>
-      <div class="map">
-        <div class="step">
-          <p>Buy</p>
-          <div class="mod live"><b>Procurement</b><h3>SAP Ariba and MM</h3><p>Sourcing, supplier EDI connections, purchase orders, goods receipt and invoice verification.</p></div>
-        </div>
-        <div class="step">
-          <p>Store</p>
-          <div class="mod live"><b>Warehouse</b><h3>SAP EWM</h3><p>Warehouse structure, put-away strategies, Kanban and milk-run replenishment, and links to MES.</p></div>
-        </div>
-        <div class="step">
-          <p>Build</p>
-          <div class="mod live"><b>Production</b><h3>SAP PP, MES and PLM</h3><p>Production orders, capacity planning, MRP, shop floor control and engineering data.</p></div>
-        </div>
+      <p class="lead">I digitise how a manufacturer buys, stores and builds, and connect the systems in between.</p>
+      <div class="switch" role="group" aria-label="Show the process" hidden>
+        <button type="button" data-to="chaos" aria-pressed="false">Chaos</button><button type="button" data-to="digital" aria-pressed="true">Digital</button>
       </div>
-    </section>
-
-    <section class="band proof" id="approach">
-      <h2>What I bring to your project</h2>
-      <ul>
-        <li><strong>Data</strong><div><h3>Clean before go-live</h3><p>I bring production, procurement and logistics into one room to standardise the process first. Then I design the integration on master data everyone has agreed.</p></div></li>
-        <li><strong>Scope</strong><div><h3>One owner for budget and backlog</h3><p>As product owner I prioritise the backlog, set acceptance criteria and keep implementation partners to scope, time and budget.</p></div></li>
-        <li><strong>People</strong><div><h3>Shop floor to steering committee</h3><p>I run blueprint workshops with the people who will use the system, and give executives a clear view of milestones and cost in Power BI and EazyBI.</p></div></li>
-        <li><strong>Tools</strong><div><h3>Less manual work</h3><p>When a big system isn’t the answer, I get smaller tools built in Python and Power Query, and roll them out with the teams who use them.</p></div></li>
+      <div class="stage" id="stage">
+        <div class="lane"><h3>Buy</h3><ul><li class="chip"><span class="before" aria-hidden="true">Quote in an email</span><span class="after">Sourcing in SAP Ariba</span></li><li class="chip"><span class="before" aria-hidden="true">Order typed twice</span><span class="after">Purchase orders in MM</span></li><li class="chip"><span class="before" aria-hidden="true">Confirmed by phone</span><span class="after">Supplier EDI</span></li></ul></div>
+        <div class="lane"><h3>Store</h3><ul><li class="chip"><span class="before" aria-hidden="true">Stock list on paper</span><span class="after">Live stock in EWM</span></li><li class="chip"><span class="before" aria-hidden="true">Where is that part?</span><span class="after">Put-away strategies</span></li><li class="chip"><span class="before" aria-hidden="true">The shelf is empty</span><span class="after">Kanban replenishment</span></li></ul></div>
+        <div class="lane"><h3>Build</h3><ul><li class="chip"><span class="before" aria-hidden="true">Plan_final_v7.xlsx</span><span class="after">Production orders in PP</span></li><li class="chip"><span class="before" aria-hidden="true">Which drawing?</span><span class="after">Parts data from PLM</span></li><li class="chip"><span class="before" aria-hidden="true">Status by shouting</span><span class="after">Shop floor data in MES</span></li></ul></div>
+      </div>
+      <ul class="cards">
+        <li><h3>Clean data first</h3><p>I bring production, procurement and logistics into one room to standardise the process. Then I design the integration on master data everyone has agreed.</p></li>
+        <li><h3>One owner</h3><p>As product owner I prioritise the backlog, set acceptance criteria and keep implementation partners to scope, time and budget.</p></li>
+        <li><h3>Built with the users</h3><p>I run workshops with the people who will use the system, and give executives a clear view of milestones and cost in Power BI.</p></li>
+        <li><h3>Less manual work</h3><p>When a big system isn’t the answer, I get smaller tools built in Python and Power Query, and roll them out with the teams who use them.</p></li>
       </ul>
     </section>
 
-    <figure class="launch">
-      <img src="img/orbit-2000.webp" srcset="img/orbit-1000.webp 1000w, img/orbit-2000.webp 2000w" sizes="100vw" width="2000" height="1250" alt="Illustration of a rocket launch at night: a bright arc of light rising over a mountainous coast and its reflection in the sea" loading="lazy">
-      <figcaption>
-        <h2>I know what the system is for</h2>
-        <p>Before I ran digital projects, I bought engine and launch vehicle components for Spectrum. In September 2026 it carried satellites into orbit on only its second flight. I design processes for people whose job I’ve done.</p>
-        <small>Illustration. <a href="https://www.isaraerospace.com/press/history-for-european-spaceflight-isar-aerospace-reaches-orbit-and-deploys-payloads-on-second-flight" target="_blank" rel="noopener noreferrer">Read Isar Aerospace’s launch announcement</a></small>
-      </figcaption>
-    </figure>
+    <section class="band dark">
+      <p class="big">Before I ran digital projects, I bought engine and launch vehicle components for Spectrum. In September 2026 it carried satellites into orbit on only its second flight.</p>
+      <p class="big dim">I design processes for people whose job I’ve done.</p>
+      <a class="more" href="https://www.isaraerospace.com/press/history-for-european-spaceflight-isar-aerospace-reaches-orbit-and-deploys-payloads-on-second-flight" target="_blank" rel="noopener noreferrer">Read Isar Aerospace’s launch announcement</a>
+    </section>
 
     <section class="band" id="experience">
-      <h2>From buying parts to digitising the factory</h2>
-
+      <h2>Experience</h2>
+      <div class="strip" tabindex="0" role="region" aria-label="Photos">
+        <figure><img src="img/stage-1000.webp" width="1000" height="450" alt="The Isar Aerospace team standing in front of a rocket stage in the production hall" loading="lazy"><figcaption>With the team and the second stage of the first launch vehicle</figcaption></figure>
+        <figure><img src="img/sap-800.webp" width="800" height="789" alt="Nagarjun with four others holding SAP for Startups and SAP Hypergrowth Catalyst Program signs" loading="lazy"><figcaption>SAP Hypergrowth Catalyst Program</figcaption></figure>
+        <figure><img src="img/model-800.webp" width="800" height="1067" alt="Nagarjun standing next to a tall model of the Spectrum rocket" loading="lazy"><figcaption>Early days at Isar Aerospace, 2022</figcaption></figure>
+      </div>
       <article class="job">
-        <time>Mar 2025 to present</time>
-        <div>
-          <h3>SAP Project Manager, Production Operations &amp; Quality</h3>
-          <p class="at">Isar Aerospace SE, Ottobrunn</p>
-          <ul>
-            <li>Lead SAP S/4HANA projects across MM, EWM and PP, from process analysis to go-live and adoption.</li>
-            <li>Act as ERP product owner: backlog, acceptance criteria, budget and implementation partners.</li>
-            <li>Run process workshops with production, procurement, logistics and quality.</li>
-            <li>Estimate effort and cost for new SAP functions with business stakeholders and enterprise architecture.</li>
-            <li>Directed Python and Power Query tools that replaced manual data work in planning and procurement.</li>
-            <li>Led data migration, user training and process documentation.</li>
-            <li>Report progress and budget to the steering committee.</li>
-          </ul>
-        </div>
-        <div class="pics">
-          <figure><img src="img/sap-800.webp" width="800" height="789" alt="Nagarjun with four others holding SAP for Startups and SAP Hypergrowth Catalyst Program signs" loading="lazy"><figcaption>SAP Hypergrowth Catalyst Program</figcaption></figure>
-        </div>
+        <div class="when"><time>Mar 2025 to present</time></div>
+        <div><h3>SAP Project Manager, Production Operations &amp; Quality</h3><p class="at">Isar Aerospace SE, Ottobrunn</p><ul><li>Lead SAP S/4HANA projects across MM, EWM and PP, from process analysis to go-live and adoption.</li><li>Act as ERP product owner for backlog, acceptance criteria, budget and implementation partners.</li><li>Directed Python and Power Query tools that replaced manual data work in planning and procurement.</li><li>Led data migration, user training and process documentation.</li><li>Estimate effort and cost with the business, and report progress to the steering committee.</li></ul></div>
       </article>
-
       <article class="job">
-        <time>Jul 2021 to Mar 2025</time>
-        <div>
-          <h3>Supply Chain Management Specialist</h3>
-          <p class="at">Isar Aerospace SE, Ottobrunn</p>
-          <ul>
-            <li>Led the global rollout of an enterprise inventory management system and integrated it with MES and PDM.</li>
-            <li>Ran strategic procurement for engine and launch vehicle components, including vendor evaluation and contract negotiation across the DACH region.</li>
-            <li>Configured SAP Ariba as key user and set up EDI connections with suppliers.</li>
-            <li>Built Power BI dashboards for supply chain and logistics reporting.</li>
-          </ul>
-        </div>
-        <div class="pics">
-          <figure><img src="img/model-800.webp" width="800" height="1067" alt="Nagarjun standing next to a tall model of the Spectrum rocket" loading="lazy"><figcaption>Early days at Isar Aerospace, 2022</figcaption></figure>
-          <figure><img src="img/stage-1000.webp" width="1000" height="450" alt="The Isar Aerospace team standing in front of a rocket stage in the production hall" loading="lazy"><figcaption>With the team and the second stage of the first launch vehicle</figcaption></figure>
-                  </div>
+        <div class="when"><time>Jul 2021 to Mar 2025</time></div>
+        <div><h3>Supply Chain Management Specialist</h3><p class="at">Isar Aerospace SE, Ottobrunn</p><ul><li>Led the global rollout of an enterprise inventory management system and integrated it with MES and PDM.</li><li>Bought engine and launch vehicle components, including vendor evaluation and contract negotiation across the DACH region.</li><li>Configured SAP Ariba as key user and set up EDI connections with suppliers.</li><li>Built Power BI dashboards for supply chain and logistics.</li></ul></div>
       </article>
-
       <article class="job">
-        <time>Feb to Jul 2020</time>
-        <div>
-          <h3>Purchasing Intern, Global Logistics Services</h3>
-          <p class="at">Robert Bosch GmbH, Stuttgart</p>
-          <ul>
-            <li>Baselined vendor performance from logistics spend and volume data to find bottlenecks.</li>
-            <li>Acquired and onboarded more than five logistics service providers.</li>
-          </ul>
-        </div>
+        <div class="when"><time>Feb to Jul 2020</time></div>
+        <div><h3>Purchasing Intern, Global Logistics Services</h3><p class="at">Robert Bosch GmbH, Stuttgart</p><ul><li>Baselined vendor performance from logistics spend and volume data to find bottlenecks.</li><li>Acquired and onboarded more than five logistics service providers.</li></ul></div>
       </article>
-
       <article class="job">
-        <time>Jul 2016 to Jul 2018</time>
-        <div>
-          <h3>Buyer II, Procurement Operations</h3>
-          <p class="at">Lam Research, Bengaluru</p>
-          <ul>
-            <li>Managed more than 20 strategic suppliers for semiconductor etch and deposition equipment.</li>
-            <li>Standardised inbound workflows and significantly reduced receiving variances.</li>
-            <li>Cleaned up ERP master data to prevent material shortages.</li>
-          </ul>
-        </div>
+        <div class="when"><time>Jul 2016 to Jul 2018</time></div>
+        <div><h3>Buyer II, Procurement Operations</h3><p class="at">Lam Research, Bengaluru</p><ul><li>Managed more than 20 strategic suppliers for semiconductor etch and deposition equipment.</li><li>Standardised inbound workflows and significantly reduced receiving variances.</li><li>Cleaned up ERP master data to prevent material shortages.</li></ul></div>
       </article>
     </section>
 
-    <section class="band know" id="skills">
+    <section class="band grey" id="skills">
       <h2>Skills and credentials</h2>
-      <div class="cols">
-        <div><h3>Systems</h3><ul><li>SAP S/4HANA: MM, EWM, PP</li><li>SAP Activate</li><li>SAP Ariba</li><li>SAP Signavio</li><li>PLM/PDM and MES integration</li></ul></div>
-        <div><h3>Project management</h3><ul><li>Agile and waterfall delivery</li><li>Scope, budget and timeline</li><li>Risk and change control</li><li>IT vendors, onshore and offshore</li><li>Solution design</li></ul></div>
-        <div><h3>Automation and data</h3><ul><li>Power BI and DAX</li><li>EazyBI and JQL</li><li>Python and Power Query</li></ul></div>
-        <div><h3>Tools</h3><ul><li>Jira and Confluence</li><li>MS Project</li><li>Microsoft 365</li></ul></div>
-      </div>
+      <div class="cols"><div><h3>Systems</h3><ul><li>SAP S/4HANA: MM, EWM, PP</li><li>SAP Ariba</li><li>SAP Signavio</li><li>PLM/PDM and MES integration</li></ul></div><div><h3>Delivery</h3><ul><li>SAP Activate, agile, waterfall</li><li>Scope, budget and timeline</li><li>Risk and change control</li><li>Vendor management</li></ul></div><div><h3>Automation and data</h3><ul><li>Python and Power Query</li><li>Power BI and DAX</li><li>EazyBI and JQL</li></ul></div><div><h3>Tools</h3><ul><li>Jira and Confluence</li><li>MS Project</li><li>Microsoft 365</li></ul></div></div>
       <div class="two">
-        <div>
-          <h3>Certifications</h3>
+        <div><h3>Certifications</h3>
           <ul>
             <li><b>Project Management Professional (PMP)®</b><span>Project Management Institute</span><a href="https://www.credly.com/badges/38cb125e-83bb-4826-99b3-4a5e8f37130d/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verify PMP certification">Verify</a></li>
             <li><b>Certified Associate in Project Management (CAPM)®</b><span>Project Management Institute</span><a href="https://www.credly.com/badges/37a94df7-5e01-4ac1-9fe2-7a0222932bf6/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verify CAPM certification">Verify</a></li>
@@ -208,27 +155,18 @@
             <li><b>Leadership in the 21st Century</b><span>Wharton Online</span><a href="https://achievements.wharton.upenn.edu/7ac33964-fbc2-40f8-9040-17d0cb4ab753#acc.udYzaTGx" target="_blank" rel="noopener noreferrer" aria-label="Verify Wharton certificate">Verify</a></li>
             <li><b>SAP Ariba Sourcing and Contract Compliance</b><span>SAP</span></li>
             <li><b>Google Project Management Specialisation</b><span>Google, Coursera</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Education</h3>
+          </ul></div>
+        <div><h3>Education</h3>
           <ul>
             <li><b>M.Sc. Production Systems Engineering</b><span>RWTH Aachen University, 2018 to 2022</span><span>Thesis on selecting processes for process mining in order processing</span></li>
             <li><b>B.E. Industrial Engineering &amp; Management</b><span>SIT Tumakuru (VTU), India, 2012 to 2017</span><span>Thesis on Kanban for Minomi parts supply at Toyota. Top 10 of the graduating class.</span></li>
-          </ul>
-        </div>
+          </ul></div>
       </div>
     </section>
 
     <section class="band contact" id="contact">
-      <div>
-        <h2>Need to go from chaos to digital? Let’s talk</h2>
-        <p class="lead">Tell me about the role and when to ring. I’ll call you back or reply with my number.</p>
-        <div class="acts">
-          <a class="btn" href="https://www.linkedin.com/in/nagarjunkogaravallisathyanarayana" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <button class="btn" id="copy" type="button" data-done="Email address copied" aria-live="polite">Copy email address</button>
-        </div>
-      </div>
+      <h2>Let’s talk</h2>
+      <p class="lead">Tell me about the role and when to ring. I’ll call you back or reply with my number.</p>
       <form id="call" data-subject="Call request" data-sent="If no email window opened, write to me at">
         <label>Your name<input name="name" data-label="Name" autocomplete="name" required></label>
         <label>Company<input name="company" data-label="Company" autocomplete="organization" required></label>
@@ -236,9 +174,13 @@
         <label>Phone<input name="phone" data-label="Phone" type="tel" autocomplete="tel" required></label>
         <label>Best time to call<input name="time" data-label="Best time" required></label>
         <label class="full">About the role <i>(optional)</i><textarea name="about" data-label="About the role"></textarea></label>
-        <button class="btn main full" type="submit">Write the email</button>
+        <button class="btn full" type="submit">Write the email</button>
         <p class="note full" id="sent" role="status">This opens your email app with the details filled in. Nothing is stored on this site.</p>
       </form>
+      <div class="acts">
+        <a class="btn plain" href="https://www.linkedin.com/in/nagarjunkogaravallisathyanarayana" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button class="btn plain" id="copy" type="button" data-done="Email address copied" aria-live="polite">Copy email address</button>
+      </div>
     </section>
   </main>
 

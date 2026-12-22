@@ -20,3 +20,159 @@ copy.addEventListener('click', async () => {
     copy.textContent = address;
   }
 });
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Sections settle into place once, as they arrive
+if (!calm.matches && 'IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('in');
+    seen.unobserve(entry.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.tile, .band > h2, .cards li, .big, .job, .strip, .cols, .two > div').forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.classList.add('rise');
+    seen.observe(el);
+  });
+}
+
+// Chaos to digital. Every chip sits on its own x, y and rotation springs, which always start
+// from the current position and speed, so the switch and the drag can interrupt each other.
+const stage = document.getElementById('stage');
+const toggle = document.querySelector('.switch');
+// across, down, tilt, and the order in the single column used on phones
+const SPOTS = [[.03, .1, -9, 3], [.97, .88, 8, 7], [.46, .5, -13, 1], [.95, .06, 11, 5], [.08, .94, 10, 0], [.5, .02, 6, 8], [.02, .52, 7, 2], [.55, .97, -7, 4], [.98, .46, -11, 6]];
+const chips = [...stage.querySelectorAll('.chip')].map((el, i) => ({
+  el, i, held: false, bounce: false,
+  axes: ['x', 'y', 'r'].map(() => ({ at: 0, speed: 0, goal: 0 })),
+}));
+let chaos = false;
+let touched = false;
+let frame = 0;
+let last = 0;
+
+function draw(chip) {
+  const [x, y, r] = chip.axes;
+  chip.el.style.transform = `translate3d(${x.at}px, ${y.at}px, 0) rotate(${r.at}deg)`;
+}
+
+function tick(now) {
+  const dt = Math.min((now - last) / 1000, .032);
+  last = now;
+  let moving = false;
+  for (const chip of chips) {
+    if (!chip.held) {
+      const response = .5 + chip.i * .03;
+      const damping = chip.bounce ? .78 : 1;
+      const k = (2 * Math.PI / response) ** 2;
+      const c = 4 * Math.PI * damping / response;
+      for (const a of chip.axes) {
+        for (let n = 0; n < 4; n++) {
+          a.speed += (k * (a.goal - a.at) - c * a.speed) * dt / 4;
+          a.at += a.speed * dt / 4;
+        }
+        if (Math.abs(a.goal - a.at) < .05 && Math.abs(a.speed) < .5) { a.at = a.goal; a.speed = 0; } else moving = true;
+      }
+    }
+    draw(chip);
+  }
+  frame = moving ? requestAnimationFrame(tick) : 0;
+}
+
+function run() {
+  if (frame) return;
+  last = performance.now();
+  frame = requestAnimationFrame(tick);
+}
+
+function aim() {
+  const box = stage.getBoundingClientRect();
+  for (const chip of chips) {
+    const [x, y, r] = chip.axes;
+    if (!chaos) { x.goal = y.goal = r.goal = 0; continue; }
+    const { offsetLeft: left, offsetTop: top, offsetWidth: w, offsetHeight: h } = chip.el;
+    const [u, v, turn, row] = SPOTS[chip.i];
+    const narrow = box.width < 600;
+    const pad = narrow ? 10 : 26;
+    // offsets are measured from the stage, which is the positioned parent
+    x.goal = pad + u * (box.width - w - pad * 2) - left;
+    y.goal = pad + 12 + (narrow ? row / 8 : v) * (box.height - h - pad * 2 - 24) - top;
+    r.goal = narrow ? turn * .7 : turn;
+  }
+}
+
+function show(next, jump) {
+  chaos = next;
+  stage.classList.toggle('chaos', chaos);
+  toggle.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.to === 'chaos') === chaos)));
+  aim();
+  if (calm.matches) {
+    // No flying around: only the labels cross-fade
+    chips.forEach(chip => { chip.axes.forEach(a => { a.at = a.goal = a.speed = 0; }); draw(chip); });
+  } else if (jump) {
+    chips.forEach(chip => { chip.axes.forEach(a => { a.at = a.goal; a.speed = 0; }); draw(chip); });
+  } else {
+    chips.forEach(chip => { chip.bounce = false; });
+    run();
+  }
+}
+
+toggle.hidden = false;
+toggle.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  touched = true;
+  show(button.dataset.to === 'chaos');
+});
+
+if (!calm.matches) {
+  stage.classList.add('live');
+  show(true, true);
+  new ResizeObserver(() => { if (!frame) show(chaos, true); }).observe(stage);
+
+  // Tidy up by itself the first time the section reaches the middle of the screen
+  const middle = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    middle.disconnect();
+    setTimeout(() => { if (!touched) show(false); }, 1100);
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  middle.observe(stage);
+
+  for (const chip of chips) {
+    const { el, axes: [x, y] } = chip;
+    let trail = [];
+    let grab;
+    el.addEventListener('pointerdown', event => {
+      if (event.button) return;
+      touched = true;
+      el.setPointerCapture(event.pointerId);
+      chip.held = true;
+      el.classList.add('held');
+      grab = { x: event.clientX - x.at, y: event.clientY - y.at };
+      trail = [[event.timeStamp, event.clientX, event.clientY]];
+    });
+    el.addEventListener('pointermove', event => {
+      if (!chip.held) return;
+      x.at = event.clientX - grab.x;
+      y.at = event.clientY - grab.y;
+      trail.push([event.timeStamp, event.clientX, event.clientY]);
+      trail = trail.filter(p => event.timeStamp - p[0] < 100);
+      draw(chip);
+    });
+    const release = event => {
+      if (!chip.held) return;
+      chip.held = false;
+      chip.bounce = true;
+      el.classList.remove('held');
+      const [t, px, py] = trail[0];
+      const span = (event.timeStamp - t) / 1000;
+      const flick = event.type === 'pointerup' && span > .01;
+      x.speed = flick ? (event.clientX - px) / span : 0;
+      y.speed = flick ? (event.clientY - py) / span : 0;
+      run();
+    };
+    el.addEventListener('pointerup', release);
+    el.addEventListener('pointercancel', release);
+  }
+}
