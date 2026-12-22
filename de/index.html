@@ -56,8 +56,8 @@
     <a class="name" href="#main">Nagarjun<span> Sathyanarayana</span></a>
     <nav aria-label="Hauptnavigation">
       <a href="#work">Leistungen</a>
-      <a href="#method">Methode</a>
       <a href="#experience">Erfahrung</a>
+      <a href="#method">Methode</a>
       <a href="#skills">Kenntnisse</a>
     </nav>
     <a class="lang" href="../" hreflang="en" lang="en">English</a>
@@ -65,6 +65,7 @@
   </header>
 
   <main id="main">
+    <div class="paper" aria-hidden="true"><b>Nagarjun Sathyanarayana</b><span>Projektmanager Digitale Transformation, PMP®</span><span>Raum München · <i id="mail"></i> · www.linkedin.com/in/nagarjunkogaravallisathyanarayana · nks648.github.io/NKS-Portfolio</span></div>
     <section class="hero">
       <div class="scene">
         <div class="sky" aria-hidden="true">
@@ -76,7 +77,7 @@
           <p>Nagarjun Sathyanarayana. Projektmanager bei Isar Aerospace in München.</p>
           <div class="acts">
             <a class="btn" href="#contact">Rückruf anfragen</a>
-            <a class="btn glass" href="../NKS_Resume.pdf" download="Nagarjun_Sathyanarayana_Resume.pdf">Lebenslauf (Englisch)</a>
+            <a class="btn glass" href="#experience">Zur Berufserfahrung</a>
           </div>
         </div>
       </div>
@@ -84,7 +85,7 @@
 
     <section class="band about">
       <div class="tile face"><img src="../img/portrait-775.webp" width="775" height="564" alt="Porträt von Nagarjun Sathyanarayana"></div>
-      <div class="tile say"><p>Ich bringe Prozesse vom Chaos ins Digitale. Davor habe ich sechs Jahre lang selbst Teile eingekauft und bewegt.</p></div>
+      <div class="tile say"><p>Früher bin ich fehlenden Teilen hinterhergelaufen. Heute leite ich die Projekte, damit sie gar nicht erst fehlen.</p></div>
       <dl class="tile facts">
         <div><dt>Offen für</dt><dd>Leitung digitaler Transformation, Projekt- und Programmmanagement, Einkauf</dd></div>
         <div><dt>Standort</dt><dd>Raum München</dd></div>
@@ -95,16 +96,47 @@
 
     <section class="band" id="work">
       <h2>Von Insellösungen zum integrierten System</h2>
-      <p class="lead">Ich ersetze E-Mails, Papier und Excel-Listen durch ein verbundenes System für Einkauf, Lager und Fertigung.</p>
+      <p class="lead">In vielen Fertigungsunternehmen laufen zwischen den Systemen noch E-Mails, Papier und Excel-Listen. Ich verbinde die Schritte, vom ersten Angebot bis zur Auslieferung.</p>
       <div class="switch" role="group" aria-label="Prozess anzeigen" hidden>
         <button type="button" data-to="chaos" aria-pressed="false">Getrennt</button><button type="button" data-to="digital" aria-pressed="true">Integriert</button>
       </div>
       <div class="stage" id="stage">
-        <div class="lane"><h3>Einkaufen</h3><ul><li class="chip"><span class="before" aria-hidden="true">Angebote per E-Mail</span><span class="after">Sourcing in SAP Ariba</span></li><li class="chip"><span class="before" aria-hidden="true">Doppelt erfasst</span><span class="after">Bestellungen im ERP</span></li><li class="chip"><span class="before" aria-hidden="true">Termine per Telefon</span><span class="after">Lieferanten-EDI</span></li></ul></div>
-        <div class="lane"><h3>Lagern</h3><ul><li class="chip"><span class="before" aria-hidden="true">Bestand auf Papier</span><span class="after">Lagerbestand in Echtzeit</span></li><li class="chip"><span class="before" aria-hidden="true">Teile ohne Lagerplatz</span><span class="after">Einlagerungsstrategien</span></li><li class="chip"><span class="before" aria-hidden="true">Engpass zu spät erkannt</span><span class="after">Kanban-Nachschub</span></li></ul></div>
-        <div class="lane"><h3>Fertigen</h3><ul><li class="chip"><span class="before" aria-hidden="true">Planung in Excel</span><span class="after">Fertigungsaufträge im ERP</span></li><li class="chip"><span class="before" aria-hidden="true">Veraltete Zeichnungen</span><span class="after">Teiledaten aus PLM</span></li><li class="chip"><span class="before" aria-hidden="true">Status nur im Meeting</span><span class="after">Shopfloor-Daten in MES</span></li></ul></div>
-        <p class="spine"><b>Gemeinsame Stammdaten</b> Teile, Lieferanten und Bestand, einmal vereinbart und überall genutzt</p>
+        <div class="flow"><h3>Source-to-Pay</h3><p>Vom ersten Angebot bis zur Zahlung, inklusive Procure-to-Pay</p><ol><li class="chip"><span class="before" aria-hidden="true">Angebote per E-Mail</span><span class="after"><small>Sourcing</small>Angebotsvergleich</span></li><li class="chip"><span class="before" aria-hidden="true">Doppelt erfasst</span><span class="after"><small>ERP</small>Bestellung</span></li><li class="chip"><span class="before" aria-hidden="true">Termine per Telefon</span><span class="after"><small>Lager</small>Wareneingang</span></li><li class="chip"><span class="before" aria-hidden="true">Rechnung per Hand geprüft</span><span class="after"><small>Finanzen</small>Rechnungsabgleich</span></li></ol></div>
+        <div class="flow"><h3>Produce-to-Stock</h3><p>Vom Produktionsplan bis zum freigegebenen Teil</p><ol><li class="chip"><span class="before" aria-hidden="true">Planung in Excel</span><span class="after"><small>ERP</small>Fertigungsauftrag</span></li><li class="chip"><span class="before" aria-hidden="true">Engpass zu spät erkannt</span><span class="after"><small>Lager</small>Teile bereitgestellt</span></li><li class="chip"><span class="before" aria-hidden="true">Status nur im Meeting</span><span class="after"><small>MES</small>Rückmeldung</span></li><li class="chip"><span class="before" aria-hidden="true">Prüfung auf Papier</span><span class="after"><small>Qualität</small>Qualitätsfreigabe</span></li></ol></div>
+        <div class="flow"><h3>Stock-to-Delivery</h3><p>Vom Regal bis zum Kunden, auch über Grenzen</p><ol><li class="chip"><span class="before" aria-hidden="true">Bestand auf Papier</span><span class="after"><small>Lager</small>Bestand in Echtzeit</span></li><li class="chip"><span class="before" aria-hidden="true">Teile ohne Lagerplatz</span><span class="after"><small>Lager</small>Kommissioniert</span></li><li class="chip"><span class="before" aria-hidden="true">LKW per E-Mail gebucht</span><span class="after"><small>Transport</small>Transport geplant</span></li><li class="chip"><span class="before" aria-hidden="true">USt. jedes Mal gesucht</span><span class="after"><small>Finanzen</small>USt. und Rechnung</span></li></ol></div>
+        <p class="spine"><b>Gemeinsame Daten für jedes Werk</b> Teile, Lieferanten, Bestand und Qualität</p>
       </div>
+    </section>
+
+    <section class="band dark">
+      <p class="big">Bevor ich Digitalprojekte leitete, habe ich Triebwerks- und Raketenkomponenten für die Spectrum eingekauft. Im September 2026 brachte sie schon beim zweiten Flug Satelliten in den Orbit.</p>
+      <p class="big dim">Ich gestalte Prozesse für Menschen, deren Arbeit ich selbst gemacht habe.</p>
+      <a class="more" href="https://www.isaraerospace.com/press/history-for-european-spaceflight-isar-aerospace-reaches-orbit-and-deploys-payloads-on-second-flight" target="_blank" rel="noopener noreferrer">Zur Startmeldung von Isar Aerospace (Englisch)</a>
+    </section>
+
+    <section class="band" id="experience">
+      <h2>Berufserfahrung</h2>
+      <div class="strip" tabindex="0" role="region" aria-label="Fotos">
+        <figure><img src="../img/stage-1000.webp" width="1000" height="450" alt="Das Team von Isar Aerospace vor einer Raketenstufe in der Fertigungshalle" loading="lazy"><figcaption>Mit dem Team vor der zweiten Stufe der ersten Trägerrakete</figcaption></figure>
+        <figure><img src="../img/sap-800.webp" width="800" height="789" alt="Nagarjun mit vier weiteren Personen und Schildern von SAP for Startups und dem SAP Hypergrowth Catalyst Program" loading="lazy"><figcaption>SAP Hypergrowth Catalyst Program</figcaption></figure>
+        <figure><img src="../img/model-800.webp" width="800" height="1067" alt="Nagarjun neben einem großen Modell der Spectrum-Rakete" loading="lazy"><figcaption>Anfangszeit bei Isar Aerospace, 2022</figcaption></figure>
+      </div>
+      <article class="job">
+        <div class="when"><time>Seit März 2025</time></div>
+        <div><h3>SAP Project Manager, Production Operations &amp; Quality</h3><p class="at">Isar Aerospace SE, Ottobrunn</p><ul><li>Leitung von SAP-S/4HANA-Projekten in MM, EWM und PP, von Prozessanalyse und Toolauswahl bis zu Go-live und Einführung.</li><li>ERP Product Owner für Backlog, Abnahmekriterien, Budget und Implementierungspartner.</li><li>Workshops mit Produktion, Einkauf und Logistik, um Prozesse zu standardisieren und die Integration von PLM/PDM mit S/4HANA zu konzipieren.</li><li>Python- und Power-Query-Tools verantwortet, die manuelle Datenarbeit in Planung und Einkauf ersetzt haben.</li><li>Datenmigration, Anwenderschulungen und Prozessdokumentation geleitet.</li><li>Aufwands- und Kostenschätzung mit Fachbereichen und Enterprise Architecture, Berichte an den Lenkungsausschuss mit Dashboards in Power BI und EazyBI.</li></ul></div>
+      </article>
+      <article class="job">
+        <div class="when"><time>Juli 2021 bis März 2025</time></div>
+        <div><h3>Supply Chain Management Specialist</h3><p class="at">Isar Aerospace SE, Ottobrunn</p><ul><li>Weltweite Einführung eines Bestandsmanagementsystems geleitet und an MES und PDM angebunden.</li><li>Einkauf von Triebwerks- und Raketenkomponenten, inklusive Lieferantenbewertung und Vertragsverhandlungen in der DACH-Region.</li><li>SAP Ariba als Key User konfiguriert und Lieferanten per EDI angebunden.</li><li>Teams aus Produktion, Logistik und Qualität koordiniert, um den Materialfluss in der Luft- und Raumfahrtfertigung zu sichern.</li><li>Power-BI-Dashboards aufgebaut, um Engpässe in der Supply Chain zu finden.</li></ul></div>
+      </article>
+      <article class="job">
+        <div class="when"><time>Februar bis Juli 2020</time></div>
+        <div><h3>Praktikant Einkauf, Global Logistics Services</h3><p class="at">Robert Bosch GmbH, Stuttgart</p><ul><li>Lieferantenleistung anhand von Kosten- und Mengendaten der Logistik analysiert und Engpässe identifiziert.</li><li>Mehr als fünf Logistikdienstleister gewonnen und eingebunden.</li></ul></div>
+      </article>
+      <article class="job">
+        <div class="when"><time>Juli 2016 bis Juli 2018</time></div>
+        <div><h3>Buyer II, Procurement Operations</h3><p class="at">Lam Research, Bengaluru</p><ul><li>Mehr als 20 strategische Lieferanten für Ätz- und Abscheideanlagen der Halbleiterfertigung betreut.</li><li>Wareneingangsprozesse standardisiert und Abweichungen deutlich reduziert.</li><li>ERP-Stammdaten bereinigt, um Materialengpässe zu vermeiden.</li></ul></div>
+      </article>
     </section>
 
     <section class="band grey" id="method">
@@ -147,40 +179,9 @@
       <p class="note left">In jeder Phase steuere ich die sieben Bereiche des PMBOK® Guide von PMI: Governance, Umfang, Zeitplan, Finanzen, Stakeholder, Ressourcen und Risiko. Die gezeigten Dokumente sind Beispiele für ein erfundenes Fertigungsunternehmen.</p>
     </section>
 
-    <section class="band dark">
-      <p class="big">Bevor ich Digitalprojekte leitete, habe ich Triebwerks- und Raketenkomponenten für die Spectrum eingekauft. Im September 2026 brachte sie schon beim zweiten Flug Satelliten in den Orbit.</p>
-      <p class="big dim">Ich gestalte Prozesse für Menschen, deren Arbeit ich selbst gemacht habe.</p>
-      <a class="more" href="https://www.isaraerospace.com/press/history-for-european-spaceflight-isar-aerospace-reaches-orbit-and-deploys-payloads-on-second-flight" target="_blank" rel="noopener noreferrer">Zur Startmeldung von Isar Aerospace (Englisch)</a>
-    </section>
-
-    <section class="band" id="experience">
-      <h2>Berufserfahrung</h2>
-      <div class="strip" tabindex="0" role="region" aria-label="Fotos">
-        <figure><img src="../img/stage-1000.webp" width="1000" height="450" alt="Das Team von Isar Aerospace vor einer Raketenstufe in der Fertigungshalle" loading="lazy"><figcaption>Mit dem Team vor der zweiten Stufe der ersten Trägerrakete</figcaption></figure>
-        <figure><img src="../img/sap-800.webp" width="800" height="789" alt="Nagarjun mit vier weiteren Personen und Schildern von SAP for Startups und dem SAP Hypergrowth Catalyst Program" loading="lazy"><figcaption>SAP Hypergrowth Catalyst Program</figcaption></figure>
-        <figure><img src="../img/model-800.webp" width="800" height="1067" alt="Nagarjun neben einem großen Modell der Spectrum-Rakete" loading="lazy"><figcaption>Anfangszeit bei Isar Aerospace, 2022</figcaption></figure>
-      </div>
-      <article class="job">
-        <div class="when"><time>Seit März 2025</time></div>
-        <div><h3>SAP Project Manager, Production Operations &amp; Quality</h3><p class="at">Isar Aerospace SE, Ottobrunn</p><ul><li>Leitung von SAP-S/4HANA-Projekten in MM, EWM und PP, von der Prozessanalyse bis zu Go-live und Einführung.</li><li>ERP Product Owner für Backlog, Abnahmekriterien, Budget und Implementierungspartner.</li><li>Python- und Power-Query-Tools verantwortet, die manuelle Datenarbeit in Planung und Einkauf ersetzt haben.</li><li>Datenmigration, Anwenderschulungen und Prozessdokumentation geleitet.</li><li>Aufwands- und Kostenschätzung mit den Fachbereichen und Berichte an den Lenkungsausschuss.</li></ul></div>
-      </article>
-      <article class="job">
-        <div class="when"><time>Juli 2021 bis März 2025</time></div>
-        <div><h3>Supply Chain Management Specialist</h3><p class="at">Isar Aerospace SE, Ottobrunn</p><ul><li>Weltweite Einführung eines Bestandsmanagementsystems geleitet und an MES und PDM angebunden.</li><li>Einkauf von Triebwerks- und Raketenkomponenten, inklusive Lieferantenbewertung und Vertragsverhandlungen in der DACH-Region.</li><li>SAP Ariba als Key User konfiguriert und Lieferanten per EDI angebunden.</li><li>Power-BI-Dashboards für Supply Chain und Logistik aufgebaut.</li></ul></div>
-      </article>
-      <article class="job">
-        <div class="when"><time>Februar bis Juli 2020</time></div>
-        <div><h3>Praktikant Einkauf, Global Logistics Services</h3><p class="at">Robert Bosch GmbH, Stuttgart</p><ul><li>Lieferantenleistung anhand von Kosten- und Mengendaten der Logistik analysiert und Engpässe identifiziert.</li><li>Mehr als fünf Logistikdienstleister gewonnen und eingebunden.</li></ul></div>
-      </article>
-      <article class="job">
-        <div class="when"><time>Juli 2016 bis Juli 2018</time></div>
-        <div><h3>Buyer II, Procurement Operations</h3><p class="at">Lam Research, Bengaluru</p><ul><li>Mehr als 20 strategische Lieferanten für Ätz- und Abscheideanlagen der Halbleiterfertigung betreut.</li><li>Wareneingangsprozesse standardisiert und Abweichungen deutlich reduziert.</li><li>ERP-Stammdaten bereinigt, um Materialengpässe zu vermeiden.</li></ul></div>
-      </article>
-    </section>
-
-    <section class="band grey" id="skills">
+    <section class="band" id="skills">
       <h2>Kenntnisse und Qualifikationen</h2>
-      <div class="cols"><div><h3>Systeme</h3><ul><li>SAP S/4HANA: MM, EWM, PP</li><li>SAP Ariba</li><li>SAP Signavio</li><li>Integration von PLM/PDM und MES</li></ul></div><div><h3>Projekte</h3><ul><li>SAP Activate, agil, klassisch</li><li>Scope, Budget und Zeitplan</li><li>Risiko- und Änderungsmanagement</li><li>Steuerung von Dienstleistern</li></ul></div><div><h3>Automatisierung und Daten</h3><ul><li>Python und Power Query</li><li>Power BI und DAX</li><li>EazyBI und JQL</li></ul></div><div><h3>Tools</h3><ul><li>Jira und Confluence</li><li>MS Project</li><li>Microsoft 365</li></ul></div></div>
+      <div class="cols"><div><h3>Prozesse</h3><ul><li>Source-to-Pay, Procure-to-Pay</li><li>Produce-to-Stock</li><li>Lager und Kanban-Versorgung</li><li>Lieferanten-EDI</li></ul></div><div><h3>Systeme</h3><ul><li>SAP S/4HANA: MM, EWM, PP</li><li>SAP Ariba</li><li>SAP Signavio</li><li>Integration von PLM/PDM und MES</li></ul></div><div><h3>Projekte</h3><ul><li>SAP Activate, agil, klassisch</li><li>Scope, Budget und Zeitplan</li><li>Risiko- und Änderungsmanagement</li><li>Steuerung von Dienstleistern</li></ul></div><div><h3>Automatisierung und Daten</h3><ul><li>Python und Power Query</li><li>Power BI und DAX</li><li>EazyBI und JQL</li></ul></div><div><h3>Tools</h3><ul><li>Jira und Confluence</li><li>MS Project</li><li>Microsoft 365</li></ul></div><div class="next"><h3>Meine nächsten Themen</h3><ul><li>Qualitätsmanagement</li><li>Weltweiter Aufbau mehrerer Werke</li><li>Transportmanagement</li><li>Lager und Umsatzsteuer über Ländergrenzen</li></ul></div></div>
       <div class="two">
         <div><h3>Zertifizierungen</h3>
           <ul>
@@ -190,11 +191,12 @@
             <li><b>Generative AI Overview for Project Managers</b><span>Project Management Institute</span><a href="https://www.credly.com/badges/27e3bcd1-470d-483a-8c80-302fcc422ce9/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Nachweis des Generative-AI-Zertifikats">Nachweis</a></li>
             <li><b>Leadership in the 21st Century</b><span>Wharton Online</span><a href="https://achievements.wharton.upenn.edu/7ac33964-fbc2-40f8-9040-17d0cb4ab753#acc.udYzaTGx" target="_blank" rel="noopener noreferrer" aria-label="Nachweis des Wharton-Zertifikats">Nachweis</a></li>
             <li><b>SAP Ariba Sourcing and Contract Compliance</b><span>SAP</span></li>
+            <li><b>Customs Awareness Training</b><span>CREYDT.LAW, 2023</span></li>
             <li><b>Google Project Management Specialisation</b><span>Google, Coursera</span></li>
           </ul></div>
         <div><h3>Ausbildung</h3>
           <ul>
-            <li><b>M.Sc. Production Systems Engineering</b><span>RWTH Aachen, 2018 bis 2022</span><span>Masterarbeit zur Prozessauswahl für Process Mining in der Auftragsabwicklung</span></li>
+            <li><b>M.Sc. Production Systems Engineering</b><span>RWTH Aachen, 2018 bis 2022</span><span>Schwerpunkte Produktionsmanagement, Systems Engineering und industrielle Digitalisierung</span><span>Masterarbeit zur Prozessauswahl für Process Mining in der Auftragsabwicklung</span></li>
             <li><b>B.E. Industrial Engineering &amp; Management</b><span>SIT Tumakuru (VTU), Indien, 2012 bis 2017</span><span>Abschlussarbeit zu Kanban für die Minomi-Teileversorgung bei Toyota. Unter den zehn Besten des Jahrgangs.</span></li>
           </ul></div>
       </div>
@@ -215,6 +217,7 @@
       </form>
       <div class="acts">
         <a class="btn plain" href="https://www.linkedin.com/in/nagarjunkogaravallisathyanarayana" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button class="btn plain" id="save" type="button" hidden>Als PDF speichern</button>
         <button class="btn plain" id="copy" type="button" data-done="E-Mail-Adresse kopiert" aria-live="polite">E-Mail-Adresse kopieren</button>
       </div>
     </section>

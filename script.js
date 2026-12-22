@@ -21,6 +21,12 @@ copy.addEventListener('click', async () => {
   }
 });
 
+// The page is the resume: printing it gives a compact PDF in the language being read
+document.getElementById('mail').textContent = address;
+const save = document.getElementById('save');
+save.hidden = false;
+save.addEventListener('click', () => print());
+
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Sections settle into place once, as they arrive
@@ -42,7 +48,7 @@ if (!calm.matches && 'IntersectionObserver' in window) {
 const stage = document.getElementById('stage');
 const toggle = document.querySelector('.switch');
 // across, down, tilt, and the order in the single column used on phones
-const SPOTS = [[.03, .1, -9, 3], [.97, .88, 8, 7], [.46, .5, -13, 1], [.95, .06, 11, 5], [.08, .94, 10, 0], [.5, .02, 6, 8], [.02, .52, 7, 2], [.55, .97, -7, 4], [.98, .46, -11, 6]];
+const SPOTS = [[.02, .1, -7, 5], [.35, .52, 8, 1], [.97, .08, 9, 8], [.66, .9, -6, 3], [.68, .04, -5, 10], [.03, .92, 7, 0], [.34, 0, 6, 6], [.98, .62, -9, 11], [.33, .97, -8, 2], [0, .5, 8, 9], [.67, .46, 7, 4], [.99, .98, 6, 7]];
 const chips = [...stage.querySelectorAll('.chip')].map((el, i) => ({
   el, i, held: false, bounce: false,
   axes: ['x', 'y', 'r'].map(() => ({ at: 0, speed: 0, goal: 0 })),
@@ -99,7 +105,7 @@ function aim() {
     const pad = narrow ? 10 : 26;
     // measured from the stage: the chip sits in its list, and the list in the stage
     x.goal = pad + u * (box.width - w - pad * 2) - left;
-    y.goal = pad + 12 + (narrow ? row / 8 : v) * (box.height - h - pad * 2 - 24) - top;
+    y.goal = pad + 12 + (narrow ? row / 11 : v) * (box.height - h - pad * 2 - 24) - top;
     r.goal = narrow ? turn * .7 : turn;
   }
 }
