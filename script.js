@@ -1,3 +1,17 @@
+// A refresh starts at the top. Links from elsewhere to a section still open at that section.
+const dropHash = () => history.replaceState(null, '', location.pathname + location.search);
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  history.scrollRestoration = 'manual';
+  dropHash();
+  const toTop = () => scrollTo({ top: 0, behavior: 'instant' });
+  toTop();
+  addEventListener('load', () => {
+    toTop();
+    requestAnimationFrame(() => { toTop(); history.scrollRestoration = 'auto'; });
+  });
+}
+addEventListener('hashchange', dropHash);
+
 const address = ['nagarjun.sathyanarayana', 'proton.me'].join('@');
 const form = document.getElementById('call');
 const copy = document.getElementById('copy');
