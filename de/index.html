@@ -56,6 +56,7 @@
     <a class="name" href="#main">Nagarjun<span> Sathyanarayana</span></a>
     <nav aria-label="Hauptnavigation">
       <a href="#work">Leistungen</a>
+      <a href="#agents">KI-Agenten</a>
       <a href="#experience">Erfahrung</a>
       <a href="#method">Methode</a>
       <a href="#skills">Kenntnisse</a>
@@ -106,6 +107,22 @@
         <div class="flow"><h3>Stock-to-Delivery</h3><p>Vom Regal bis zum Kunden, auch über Grenzen</p><ol><li class="chip"><span class="before" aria-hidden="true">Bestand auf Papier</span><span class="after"><small>Lager</small>Bestand in Echtzeit</span></li><li class="chip"><span class="before" aria-hidden="true">Teile ohne Lagerplatz</span><span class="after"><small>Lager</small>Kommissioniert</span></li><li class="chip"><span class="before" aria-hidden="true">LKW per E-Mail gebucht</span><span class="after"><small>Transport</small>Transport geplant</span></li><li class="chip"><span class="before" aria-hidden="true">USt. jedes Mal gesucht</span><span class="after"><small>Finanzen</small>USt. und Rechnung</span></li></ol></div>
         <p class="spine"><b>Gemeinsame Daten für jedes Werk</b> Teile, Lieferanten, Bestand und Qualität</p>
       </div>
+    </section>
+
+    <section class="band grey" id="agents">
+      <h2>KI-Agenten, die ich gebaut habe</h2>
+      <p class="lead">Dieser hier ist täglich im Einsatz. Er liest Auftragsbestätigungen, die per E-Mail kommen, vergleicht sie mit der Bestellung und meldet Abweichungen.</p>
+      <div class="agent" id="agent">
+        <ol class="does"><li>Liest die E‑Mail</li><li>Vergleicht mit der Bestellung</li><li>Meldet Abweichungen</li></ol>
+        <div class="mail"><p class="from">Von: Beispiel Metall GmbH</p><h3>Auftragsbestätigung 1042</h3><p>Guten Tag, vielen Dank für Ihre Bestellung. Wir bestätigen <mark data-v="0">40 Stück</mark> des Teils <mark data-v="1">Halter B‑17</mark> zum Preis von je <mark data-v="2">118,00 €</mark>. Die Lieferung ist für den <mark data-v="3">26. März</mark> geplant. Freundliche Grüße</p></div>
+        <div class="check">
+          <table><caption>Bestellung 1042</caption><thead><tr><td></td><th scope="col">Bestellt</th><th scope="col">Bestätigt</th></tr></thead><tbody><tr><th scope="row">Teil</th><td>Halter B‑17</td><td><span data-v="1">Halter B‑17</span></td></tr><tr><th scope="row">Menge</th><td>40 Stück</td><td><span data-v="0">40 Stück</span></td></tr><tr><th scope="row">Preis</th><td>118,00 €</td><td><span data-v="2">118,00 €</span></td></tr><tr class="off"><th scope="row">Lieferung</th><td>12. März</td><td><span data-v="3">26. März</span></td></tr></tbody></table>
+          <p class="result"><b>Die Lieferung kommt zwei Wochen später als bestellt.</b> Zur Entscheidung an eine Person gemeldet.</p>
+        </div>
+      </div>
+      <div class="under"><p class="note left">Vereinfachtes Beispiel mit erfundenen Daten.</p><button class="btn plain" id="again" type="button" hidden>Noch einmal</button></div>
+      <p class="areas">Agenten-Workflows habe ich gebaut für</p>
+      <ul class="pills"><li>Einkauf</li><li>Lager und Logistik</li><li>Produktion und Qualität</li><li>Projektmanagement</li></ul>
     </section>
 
     <section class="band dark">
