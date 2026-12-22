@@ -50,7 +50,7 @@ if (!calm.matches && 'IntersectionObserver' in window) {
     entry.target.classList.add('in');
     seen.unobserve(entry.target);
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.tile, .band > h2, .agent, .pills, .steps, .phases, .big, .job, .strip, .cols, .two > div').forEach(el => {
+  document.querySelectorAll('.tile, .band > h2, .agent, .pills, .steps, .phases, .big, .job, .cols, .two > div').forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight) return;
     el.classList.add('rise');
     seen.observe(el);

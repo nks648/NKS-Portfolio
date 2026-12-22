@@ -164,17 +164,14 @@ mark { margin: 0 -3px; padding: 2px 6px; border-radius: 7px; background: #cfe5ff
 /* Statement */
 .dark { background: #000; color: #f5f5f7; }
 .big { max-width: 20em; font-size: clamp(1.8rem, 4.2vw, 3.1rem); line-height: 1.12; text-wrap: pretty; hyphens: manual; }
-.big + .big { margin-top: .7em; }
-.dim { color: #a1a1a6; }
 .more { display: inline-block; margin-top: 30px; padding: 8px 0; color: #2997ff; text-decoration: none; }
 .more:hover { text-decoration: underline; }
 
 /* Experience */
-.strip { display: flex; gap: 18px; margin: 44px calc(var(--gutter) * -1) 36px; padding: 4px var(--gutter); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--gutter); scrollbar-width: none; }
-.strip::-webkit-scrollbar { display: none; }
-.strip figure { flex: none; scroll-snap-align: start; }
-.strip img { width: auto; height: clamp(250px, 34vw, 400px); max-width: none; border-radius: 24px; }
-.strip figcaption { width: 0; min-width: 100%; margin-top: 10px; color: var(--soft); font-size: .9rem; line-height: 1.4; }
+.job:first-of-type { margin-top: 44px; }
+.when figure { margin-top: 18px; }
+.when img { width: 100%; border-radius: 20px; }
+.when figcaption { margin-top: 10px; font-size: .9rem; line-height: 1.4; }
 .job { display: grid; grid-template-columns: 1fr 2.6fr; gap: 10px 40px; padding: 38px 0; border-top: 1px solid var(--line); }
 .job:last-child { padding-bottom: 0; }
 .when, .at { color: var(--soft); }
@@ -183,7 +180,8 @@ mark { margin: 0 -3px; padding: 2px 6px; border-radius: 7px; background: #cfe5ff
 .job li { max-width: 40em; margin-top: 8px; }
 
 /* Skills */
-.cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 36px; margin-top: 48px; }
+.cols .pdf { display: none; }
+.cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 36px; margin-top: 48px; }
 .cols h3, .two h3 { font-size: 1.0625rem; }
 .cols li { hyphens: auto; margin-top: 8px; color: var(--soft); line-height: 1.4; }
 .cols .next h3 { color: var(--link); }
@@ -264,6 +262,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .phase td::before { content: attr(data-h) / ""; display: block; color: var(--soft); font-size: .82rem; }
   .chip { min-height: 52px; }
   .job { grid-template-columns: 1fr; }
+  .when figure { margin-bottom: 10px; }
   .two > div, .tile.say, .facts { padding-inline: 24px; }
 }
 
@@ -305,7 +304,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
 @page { size: A4; margin: 14mm 16mm; }
 @media print {
   html, body { font-size: 9.6pt; line-height: 1.38; background: #fff; }
-  .skip, .top, .hero, .tile.face, .tile.say, #work, #agents, #method, .dark, .strip, #contact, footer, .two li a { display: none; }
+  .skip, .top, .hero, .tile.face, .tile.say, #work, #agents, #method, .dark, .when figure, #contact, footer, .two li a { display: none; }
   .paper { display: grid; gap: 2pt; padding-bottom: 10pt; border-bottom: 1pt solid var(--ink); }
   .paper b { font-size: 21pt; font-weight: 650; line-height: 1.15; letter-spacing: -.02em; }
   .paper b + span { font-size: 12pt; font-weight: 600; }
@@ -318,10 +317,11 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8p
   .facts dt, .when, .at, .two span { font-size: 9pt; }
   h2 { font-size: 14pt; letter-spacing: -.01em; break-after: avoid; }
   h3, .cols h3, .two h3 { font-size: 10.5pt; break-after: avoid; }
-  .job { grid-template-columns: 1fr 4.4fr; gap: 4pt 14pt; margin-top: 8pt; padding: 8pt 0 0; break-inside: avoid; }
+  .job { grid-template-columns: 1fr 4.4fr; gap: 4pt 14pt; margin-top: 8pt !important; padding: 8pt 0 0; break-inside: avoid; }
   .job ul { margin-top: 4pt; padding-left: 11pt; list-style: disc; }
   .job li { max-width: none; margin-top: 2pt; }
   .cols { grid-template-columns: repeat(3, 1fr); gap: 10pt 14pt; margin-top: 8pt; }
+  .cols .pdf { display: block; }
   .cols li { margin-top: 2pt; line-height: 1.3; }
   .two { grid-template-columns: 1fr 1fr; gap: 20pt; margin-top: 12pt; }
   .two > div { padding: 0; border-radius: 0; background: none; }
