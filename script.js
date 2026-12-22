@@ -50,7 +50,7 @@ if (!calm.matches && 'IntersectionObserver' in window) {
     entry.target.classList.add('in');
     seen.unobserve(entry.target);
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.tile, .band > h2, .steps, .phases, .big, .job, .strip, .cols, .two > div').forEach(el => {
+  document.querySelectorAll('.tile, .band > h2, .agent, .pills, .steps, .phases, .big, .job, .strip, .cols, .two > div').forEach(el => {
     if (el.getBoundingClientRect().top < innerHeight) return;
     el.classList.add('rise');
     seen.observe(el);
@@ -214,3 +214,45 @@ steps.forEach((step, i) => step.addEventListener('click', event => {
   event.preventDefault();
   phases.scrollTo({ left: reach(cards[i]), behavior: calm.matches ? 'auto' : 'smooth' });
 }));
+
+// AI agent: each value lifts out of the email and lands in the table, then the difference is flagged
+if (!calm.matches && 'IntersectionObserver' in window) {
+  const agent = document.getElementById('agent');
+  const again = document.getElementById('again');
+  const does = agent.querySelectorAll('.does li');
+  let timers = [];
+  const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+
+  const play = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    agent.classList.add('play');
+    agent.classList.remove('flag');
+    agent.querySelectorAll('.on').forEach(el => el.classList.remove('on'));
+    does[0].classList.add('on');
+    [...agent.querySelectorAll('mark')].forEach((mark, i) => later(500 + i * 650, () => {
+      const cell = agent.querySelector(`.check [data-v="${mark.dataset.v}"]`);
+      const from = mark.getBoundingClientRect();
+      const to = cell.getBoundingClientRect();
+      mark.classList.add('on');
+      cell.classList.add('on');
+      cell.animate([
+        { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)`, opacity: .3 },
+        { opacity: 1, offset: .3 },
+        { transform: 'none' },
+      ], { duration: 900, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    }));
+    later(3300, () => does[1].classList.add('on'));
+    later(4300, () => { does[2].classList.add('on'); agent.classList.add('flag'); });
+  };
+
+  agent.classList.add('play');
+  again.hidden = false;
+  again.addEventListener('click', play);
+  const arrive = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    arrive.disconnect();
+    play();
+  }, { rootMargin: '0px 0px -35% 0px' });
+  arrive.observe(agent);
+}

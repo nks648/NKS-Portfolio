@@ -56,6 +56,7 @@
     <a class="name" href="#main">Nagarjun<span> Sathyanarayana</span></a>
     <nav aria-label="Main">
       <a href="#work">What I do</a>
+      <a href="#agents">AI agents</a>
       <a href="#experience">Experience</a>
       <a href="#method">Method</a>
       <a href="#skills">Skills</a>
@@ -106,6 +107,22 @@
         <div class="flow"><h3>Stock to delivery</h3><p>From shelf to customer, across borders</p><ol><li class="chip"><span class="before" aria-hidden="true">Stock counted on paper</span><span class="after"><small>Warehouse</small>Live stock</span></li><li class="chip"><span class="before" aria-hidden="true">Parts without a location</span><span class="after"><small>Warehouse</small>Picked and packed</span></li><li class="chip"><span class="before" aria-hidden="true">Trucks booked by email</span><span class="after"><small>Transport</small>Shipment planned</span></li><li class="chip"><span class="before" aria-hidden="true">VAT looked up each time</span><span class="after"><small>Finance</small>VAT and invoice</span></li></ol></div>
         <p class="spine"><b>One set of data for every plant</b> Parts, suppliers, stock and quality</p>
       </div>
+    </section>
+
+    <section class="band grey" id="agents">
+      <h2>AI agents I’ve built</h2>
+      <p class="lead">This one is in daily use. It reads order confirmations that arrive by email, compares them with the order and flags what has changed.</p>
+      <div class="agent" id="agent">
+        <ol class="does"><li>Reads the email</li><li>Compares with the order</li><li>Flags differences</li></ol>
+        <div class="mail"><p class="from">From: Example Metals Ltd</p><h3>Order confirmation 1042</h3><p>Dear customer, thank you for your order. We confirm <mark data-v="0">40 pieces</mark> of part <mark data-v="1">B‑17 bracket</mark> at a price of <mark data-v="2">€118.00</mark> each. Delivery is planned for <mark data-v="3">26 March</mark>. Kind regards</p></div>
+        <div class="check">
+          <table><caption>Order 1042</caption><thead><tr><td></td><th scope="col">Ordered</th><th scope="col">Confirmed</th></tr></thead><tbody><tr><th scope="row">Part</th><td>B‑17 bracket</td><td><span data-v="1">B‑17 bracket</span></td></tr><tr><th scope="row">Quantity</th><td>40 pieces</td><td><span data-v="0">40 pieces</span></td></tr><tr><th scope="row">Price</th><td>€118.00</td><td><span data-v="2">€118.00</span></td></tr><tr class="off"><th scope="row">Delivery</th><td>12 March</td><td><span data-v="3">26 March</span></td></tr></tbody></table>
+          <p class="result"><b>Delivery is two weeks later than ordered.</b> Flagged for a person to decide.</p>
+        </div>
+      </div>
+      <div class="under"><p class="note left">Simplified example with made-up data.</p><button class="btn plain" id="again" type="button" hidden>Play again</button></div>
+      <p class="areas">I’ve built agent workflows for</p>
+      <ul class="pills"><li>Procurement</li><li>Warehouse and logistics</li><li>Production and quality</li><li>Project management</li></ul>
     </section>
 
     <section class="band dark">
