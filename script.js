@@ -21,7 +21,7 @@ form.addEventListener('submit', event => {
   const lines = [...form.querySelectorAll('[name]')]
     .filter(field => field.value.trim())
     .map(field => `${field.dataset.label}: ${field.value.trim()}`);
-  const subject = `${form.dataset.subject}: ${form.elements.role.value.trim()}, ${form.elements.company.value.trim()}`;
+  const subject = `${form.dataset.subject}: ${form.elements.company.value.trim()}`;
   location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\r\n'))}`;
   document.getElementById('sent').textContent = `${form.dataset.sent} ${address}`;
 });
